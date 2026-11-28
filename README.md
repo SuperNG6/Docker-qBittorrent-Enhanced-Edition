@@ -30,7 +30,7 @@ https://hub.docker.com/r/superng6/qbittorrent
 
 ## Tracker 自动更新
 
-新建配置默认使用 qBittorrent Enhanced Edition 的后台更新功能，从 [XIU2 精选列表](https://cf.trackerslist.com/best.txt) 获取 Tracker。WebUI 启动无需等待下载。已有 /config 会继续使用原来的设置，可在 WebUI 的 BitTorrent 设置中启用从 URL 添加 Tracker 并填写该地址。
+新建配置默认使用 qBittorrent Enhanced Edition 的后台更新功能，从 [XIU2 精选列表](https://cdn.jsdelivr.net/gh/XIU2/TrackersListCollection@master/best.txt) 获取 Tracker。WebUI 启动无需等待下载。已有 /config 会继续使用原来的设置，可在 WebUI 的 BitTorrent 设置中启用从 URL 添加 Tracker 并填写该地址。
 
 # Architecture
 ### qBittorrent Enhanced Edition latest
