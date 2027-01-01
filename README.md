@@ -26,7 +26,7 @@ https://hub.docker.com/r/superng6/qbittorrent
 - 默认中文
 - 内置400条tracker方便在连接GitHub出错时使用
 - 自动向所有tracker服务器汇报，加快下载速度，提升连接数
-- 提供了自定义用户名密码功能
+- 可在 WebUI 中修改用户名和密码。
 
 ## Tracker 自动更新
 
@@ -62,6 +62,8 @@ https://hub.docker.com/r/superng6/qbittorrent
     3、默认对/config /downloads 执行chown权限设置，避免部分小白遇到读写问题
 
 ## 2024/09/10
+
+> 下列四项密码环境变量仅用于当时的启动脚本，且只在配置文件不存在时读取。该脚本已于 2025/02/18 移除；当前 `master`（`latest`）和 `s6v3`（`latest-s6v3`）均不读取这些变量。
 
     1、更新 base image
     2、更新 s6-overlay V3 @ssfdust
