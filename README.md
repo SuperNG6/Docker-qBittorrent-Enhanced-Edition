@@ -26,7 +26,7 @@ https://hub.docker.com/r/superng6/qbittorrent
 - 默认中文
 - 内置400条tracker方便在连接GitHub出错时使用
 - 自动向所有tracker服务器汇报，加快下载速度，提升连接数
-- 提供了自定义用户名密码功能
+- 可在 WebUI 中修改用户名和密码。
 
 ## Tracker 自动更新
 
@@ -62,6 +62,8 @@ https://hub.docker.com/r/superng6/qbittorrent
     3、默认对/config /downloads 执行chown权限设置，避免部分小白遇到读写问题
 
 ## 2024/09/10
+
+> 下列四项密码环境变量仅用于当时的启动脚本，且只在配置文件不存在时读取。该脚本已于 2025/02/18 移除；当前 `master`（`latest`）和 `s6v3`（`latest-s6v3`）均不读取这些变量。
 
     1、更新 base image
     2、更新 s6-overlay V3 @ssfdust
@@ -193,12 +195,18 @@ services:
 
 [![Powered by DartNode](https://dartnode.com/branding/DN-Open-Source-sm.png)](https://dartnode.com "Powered by DartNode - Free VPS for Open Source")
 
+### WebUI 首次登录
+
+尚未设置 WebUI 密码时，使用用户名 `admin` 和容器本次启动日志中的临时密码。命令行可运行 `docker logs qbittorrentee`（若改过容器名，请使用实际名称）；群晖可在 Container Manager 中打开该容器的日志。
+
+登录后，在「工具 → 选项 → Web UI」设置自己的密码。已在原 `/config` 中保存过 WebUI 账号和密码的用户，继续使用原凭据，无需重置。
+
 ### 变量:
 
 |参数|说明|
 |-|:-|
 | `--name=qbittorrentee` |容器名|
-| `-p 8080:8080` |web访问端口 [IP:8080](IP:8080);(默认用户名:admin;默认密码为随机生成，首次启动容器请查看日志);此端口需与容器端口和环境变量保持一致，否则无法访问|
+| `-p 8080:8080` |web访问端口 [IP:8080](IP:8080);（参见 [WebUI 首次登录](#webui-首次登录)）;此端口需与容器端口和环境变量保持一致，否则无法访问|
 | `-p 6881:6881` |BT下载监听端口|
 | `-p 6881:6881/udp` |BT下载DHT监听端口
 | `-v /配置文件位置:/config` |qBittorrent配置文件位置|
@@ -223,7 +231,7 @@ services:
 |-|:-|
 | `本地端口1:6881` |BT下载监听端口|
 | `本地端口2:6881/udp` |BT下载DHT监听端口|
-| `本地端口3:8080` |web访问端口 [IP:8080](IP:8080);(默认用户名:admin;默认密码:adminadmin);此端口需与容器端口和环境变量保持一致，否则无法访问|
+| `本地端口3:8080` |web访问端口 [IP:8080](IP:8080);（参见 [WebUI 首次登录](#webui-首次登录)）;此端口需与容器端口和环境变量保持一致，否则无法访问|
 
 3. 环境变量：
 
